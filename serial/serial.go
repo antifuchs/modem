@@ -7,19 +7,19 @@
 package serial
 
 import (
-	"github.com/tarm/serial"
+	"go.bug.st/serial"
 )
 
 // New creates a serial port.
 //
 // This is currently a simple wrapper around tarm serial.
-func New(options ...Option) (*serial.Port, error) {
+func New(options ...Option) (serial.Port, error) {
 	cfg := defaultConfig
 	for _, option := range options {
 		option.applyConfig(&cfg)
 	}
-	config := serial.Config{Name: cfg.port, Baud: cfg.baud}
-	p, err := serial.OpenPort(&config)
+	config := serial.Mode{BaudRate: cfg.baud}
+	p, err := serial.Open(cfg.port, &config)
 	if err != nil {
 		return nil, err
 	}
